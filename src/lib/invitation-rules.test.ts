@@ -1,6 +1,30 @@
 import { describe, it, expect } from "vitest";
-import { makeCalendar, validateResponse, type Invitation } from "./invitation-rules";
+import {
+  dossierNumber,
+  makeCalendar,
+  timeComment,
+  validateResponse,
+  type Invitation,
+} from "./invitation-rules";
 const options = ["Balade + soirée film", "Invitation au resto (Leti)", "Glace"];
+describe("Recipient playful details", () => {
+  it("uses the exact morning reaction before noon", () => {
+    expect(timeComment("11:59")).toBe("T’es matinale comme ça ? Respect.");
+  });
+  it("uses the exact afternoon reaction from noon through 17:59", () => {
+    expect(timeComment("12:00")).toBe("Créneau propre, on est calés.");
+    expect(timeComment("17:59")).toBe("Créneau propre, on est calés.");
+  });
+  it("uses the exact evening reaction from 18:00", () => {
+    expect(timeComment("18:00")).toBe("Mode nocturne activé, j’ai noté.");
+    expect(timeComment("23:59")).toBe("Mode nocturne activé, j’ai noté.");
+  });
+  it("derives a short, stable dossier number from the invitation", () => {
+    const id = "a1b2c3d4-0000-4000-8000-000000000000";
+    expect(dossierNumber(id)).toBe("A1B2C3");
+    expect(dossierNumber(id)).toBe(dossierNumber(id));
+  });
+});
 describe("Invitation response rules", () => {
   it("rejects past dates", () => {
     expect(validateResponse("Glace", "2026-12-09", "18:00", options, "2026-12-10")).not.toBeNull();

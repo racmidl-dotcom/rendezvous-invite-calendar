@@ -478,6 +478,33 @@
 .envelope-button.opening .envelope-seal {
   opacity: 0;
 }
+.envelope-button.teased:not(.opening) .envelope-seal {
+  animation: seal-nudge 360ms ease-out;
+}
+@keyframes seal-nudge {
+  0%,
+  100% {
+    transform: translate(-50%, -15%) scale(1) rotate(0);
+  }
+  35% {
+    transform: translate(-50%, -21%) scale(1.08) rotate(-7deg);
+  }
+  70% {
+    transform: translate(-50%, -15%) scale(0.98) rotate(3deg);
+  }
+}
+.seal-tease-slot {
+  min-height: 25px;
+  margin: -24px auto 19px;
+}
+.guest-content .seal-tease {
+  margin: 0;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+}
 .envelope-letter {
   position: absolute;
   inset: 20px;
@@ -545,6 +572,137 @@
 .guest-form {
   margin-top: 28px;
   text-align: left;
+}
+.time-reaction {
+  min-height: 18px;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.appointment-certificate {
+  position: relative;
+  margin: 28px 0;
+  overflow: hidden;
+  border: 1px solid var(--primary);
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+  text-align: left;
+}
+.appointment-certificate:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+.certificate-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+.certificate-dossier {
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.certificate-body {
+  position: relative;
+  padding: 26px 28px 22px;
+  text-align: center;
+}
+.certificate-guest {
+  display: block;
+  margin-top: 8px;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 500;
+}
+.certificate-event {
+  margin: 22px 0;
+  padding: 19px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.certificate-event strong {
+  display: block;
+  margin-top: 9px;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.certificate-details {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 22px;
+  text-align: left;
+}
+.certificate-details > div {
+  display: grid;
+  gap: 6px;
+}
+.certificate-details > div:last-child {
+  text-align: right;
+}
+.certificate-details span {
+  color: var(--muted-foreground);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.certificate-details strong {
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.certificate-details > div:last-child strong {
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 500;
+}
+.guest-content .certificate-terms {
+  margin: 22px 0 0;
+  padding-top: 17px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.certificate-proof-slot {
+  min-height: 30px;
+  margin-top: 12px;
+}
+.guest-content .certificate-proof {
+  margin: 0;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.5;
+}
+.confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 .confirmation-summary {
   border-top: 1px solid var(--border);
@@ -667,6 +825,34 @@
   }
   .guest-content h1 {
     font-size: 35px;
+  }
+  .certificate-header {
+    grid-template-columns: auto 1fr;
+    padding: 15px 17px;
+  }
+  .certificate-dossier {
+    grid-column: 1 / -1;
+    padding-left: 25px;
+  }
+  .certificate-body {
+    padding: 24px 21px 19px;
+  }
+  .certificate-guest {
+    font-size: 28px;
+  }
+  .certificate-event strong {
+    font-size: 21px;
+  }
+  .certificate-details {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .certificate-details > div:last-child {
+    text-align: left;
+  }
+  .confirmation-actions .button,
+  .confirmation-actions > button {
+    width: 100%;
   }
   .guest-brand {
     left: 22px;

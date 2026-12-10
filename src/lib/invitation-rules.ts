@@ -88,6 +88,18 @@ export function makeCalendar(invitation: Invitation, now = new Date()) {
       .join("\r\n") + "\r\n"
   );
 }
+export function timeComment(time: string) {
+  const match = time.match(/^([01]\d|2[0-3]):[0-5]\d$/);
+  if (!match) return "";
+  const hour = Number(time.slice(0, 2));
+  if (hour < 12) return "T’es matinale comme ça ? Respect.";
+  if (hour >= 18) return "Mode nocturne activé, j’ai noté.";
+  return "Créneau propre, on est calés.";
+}
+export function dossierNumber(invitationId: string) {
+  const value = invitationId.replace(/[^a-z0-9]/gi, "").toUpperCase();
+  return value.slice(0, 6).padEnd(6, "0");
+}
 export function activityOptions(i: Invitation) {
   return [
     { title: i.option_1_title, icon: i.option_1_icon },
