@@ -397,7 +397,11 @@ function Experience({ invitation }: { invitation: Invitation }) {
                   <CalendarPlus />
                   Ajouter au calendrier
                 </Button>
-                <Button variant="outline" className="h-12 px-7" onClick={capture}>
+                <Button
+                  variant="outline"
+                  className="h-12 px-7 hover:bg-secondary hover:text-primary"
+                  onClick={capture}
+                >
                   <Camera />
                   Capturer l’instant
                 </Button>
